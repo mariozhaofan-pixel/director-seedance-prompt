@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "director-seedance-prompt",
-  "edition": "2026-11-27-v35",
+  "edition": "2026-11-29-v36",
   "path_base": "package-root",
   "embedded_capabilities": [
     {
@@ -51,8 +51,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 23246,
-      "sha256": "8873942b5a5ebf7205f3b5cf81731c024a1fd2179df85b65ab729480f153b592"
+      "bytes": 23432,
+      "sha256": "58634336df717927b25448daafa200f0b8b53d141847a13cc5c65868f94690aa"
     },
     {
       "path": "agents/openai.yaml",
@@ -261,8 +261,8 @@
     },
     {
       "path": "knowledge/02D_AUDIO_REFERENCES.md",
-      "bytes": 3223,
-      "sha256": "75a2048ba4f0bd888f19d6ae12245c980dd6fac5dd4a0d52431cf77e89f0eb26"
+      "bytes": 3217,
+      "sha256": "95d47dbbcaa7741d66d252286c3826872603f9a6c0bd83a30776b2fecdc732d1"
     },
     {
       "path": "knowledge/02E_MEDIA_EVIDENCE.md",
@@ -365,9 +365,14 @@
       "sha256": "6ec9ed235401953fb3649568afd3ed270147dd6717568a0a41f83ca8ec100b19"
     },
     {
+      "path": "knowledge/05I_REGIONAL_ACCENTS.md",
+      "bytes": 12620,
+      "sha256": "66fe9a1c09e990dfc15e47084735ff14973635b2a8db0a91cb10ddefcb8f5544"
+    },
+    {
       "path": "knowledge/05_ACTION_PERFORMANCE_BODY_MECHANICS.md",
-      "bytes": 38705,
-      "sha256": "4212e1800b25579bd17c5c2e50933ae65de7fdd7a36b229add7b55dfda9a054f"
+      "bytes": 39006,
+      "sha256": "3ffeee9a18e8311129b1da3af9d9fbfcd33823ebb75fd3eea621ec425709859c"
     },
     {
       "path": "knowledge/06A_COMBAT_TIMING.md",
@@ -396,18 +401,18 @@
     },
     {
       "path": "knowledge/08_FAST_PREFLIGHT.md",
-      "bytes": 14989,
-      "sha256": "b4c8a925367115460f294b6f896457c0b5ec8e71e65c63a322027056f1a05dc4"
+      "bytes": 15135,
+      "sha256": "15de022a0b52444830a4e83d8b47037eddd395b0f91a8f38263b685e28d81c2b"
     },
     {
       "path": "knowledge/08_MODEL_QC_REPAIR.md",
-      "bytes": 93775,
-      "sha256": "4f1568d751ff6ff15ae76cdf60c7f69e2dfdb8afda7bdf780e43f6bab5b59f82"
+      "bytes": 94146,
+      "sha256": "7dcde8dcc8b9e04e6500fbadc2423c1ada346eaa23bf596dd64434c22635ecaa"
     },
     {
       "path": "knowledge/README.md",
-      "bytes": 7517,
-      "sha256": "cf89eb6eb922bba39c5dec0b385f402d2315bc3b358e738b4b4f4c3b068ffc00"
+      "bytes": 7754,
+      "sha256": "5c5526069ac392f22e8239be7759077adae0be2d79d30478077fcd5cff49fb72"
     },
     {
       "path": "knowledge/styles/STYLE_ROUTER.md",
@@ -446,13 +451,13 @@
     },
     {
       "path": "maintenance/10_KNOWLEDGE_INDEX.md",
-      "bytes": 5438,
-      "sha256": "0957e99be0446c67387e0d24f40a965f999a66848cfbd1d4c980c01c349dfcdc"
+      "bytes": 5510,
+      "sha256": "73ae818f6a012d20976bdec45d8af2a3a4a496c400954f60d11c1544db548641"
     },
     {
       "path": "maintenance/CHANGELOG.md",
-      "bytes": 41182,
-      "sha256": "4739281a6bcf116f4d16725b700682c62ffc0653544e80c3401b582183de81b9"
+      "bytes": 43098,
+      "sha256": "c97dd326afe20bdcf9388c16a7ec88b8c1e1f36f108e3f016887634bca00d900"
     },
     {
       "path": "maintenance/README.md",
@@ -638,6 +643,11 @@
       "path": "scripts/test_supplements_v31.py",
       "bytes": 2640,
       "sha256": "2d0c86fc7c0fbe754779f4cee9363bb28f9001c3a053c00bb9160d58bc5a7665"
+    },
+    {
+      "path": "scripts/test_supplements_v36.py",
+      "bytes": 3043,
+      "sha256": "b6bbeb6615a17e6cb9a4cb3a7cd0503b3f7bd5f82c9127c7af6f08e813b2c1fc"
     },
     {
       "path": "scripts/test_validate_combat_prompt.py",
