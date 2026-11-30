@@ -17,6 +17,7 @@
 - [02J_SHOT_CARD](02J_SHOT_CARD.md)：每段编译卡：取证结尾、衔接、世界拓扑与逐CUT画面投影、出场资产、动作状态
 - [02K_PROJECT_SLOT](02K_PROJECT_SLOT.md)：项目层插槽：项目规则、lint补充、事故日志、编译卡
 - [02L_PLATFORM_PROFILES](02L_PLATFORM_PROFILES.md)：目标平台硬限制（段长、素材数、宽高比）
+- [02M_CANVAS_EXECUTION](02M_CANVAS_EXECUTION.md)：可选画布执行：首轮询问与接入、按批上画布与回读、预算内运行和重来上限、取回质检、画布台账；只在接入画布CLI时加载
 - [03_VISUAL_GRAMMAR_AND_SCENE_ROUTER](03_VISUAL_GRAMMAR_AND_SCENE_ROUTER.md)：画面语法：世界拓扑与画面投影、构图、群像调度、逐 CUT 画面重建
 - [04_CAMERA_LIGHT_COLOR_STYLE](04_CAMERA_LIGHT_COLOR_STYLE.md)：摄影光色：基础风格六项、摄影机与镜头、景别、运镜语法与速度、布光、调色、画家与流派
 - [04A_LIVE_ACTION_TEXTURE](04A_LIVE_ACTION_TEXTURE.md)：可选的真人/写实质感模块：逐镜光影、抗CG、写实人物肤质与眼睛、克制表演；由04按需路由

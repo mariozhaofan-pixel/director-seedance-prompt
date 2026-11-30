@@ -29,6 +29,8 @@ description: Compile stories, scripts, references, storyboards, or accepted prom
 
 `workspace_mode=local`沿现有本地流程，不检查或安装飞书环境；`feishu`才读[02H飞书资产工作区](knowledge/02H_FEISHU_ASSET_WORKSPACE.md)，检查已有连接/CLI和权限，按需自动部署独立运行环境。编剧与导演复用同一个Base、项目ID和本地工作区配置；云端多维表统一剧本与资产登记，本地文件夹执行。编译前读取当前采用剧本，生成前查询下载复用，定稿/采用改稿、新资产与改动文件主动同步；修订合同见02H。分享密码与API授权分开处理。选择未定可继续不依赖资产的规划，不先生成可能已存在的资产。飞书Skill、CLI及凭据不随本包安装；只做环境配置或表管理也不询问规则来源。
 
+画布执行：新的制作项目（要从剧本或分镜做到成片）在首轮同一轮里加问是否接入用户自己的画布CLI，问法、不问的情况、接入检查和预算见[02M画布执行](knowledge/02M_CANVAS_EXECUTION.md)；只要提示词、修改已验收稿、规则反推、表情整理、静态资产或剧本格式整理不问，已答过的项目沿用。答案写入`canvas_mode`（默认`none`，只交提示词）、`canvas_id`、`canvas_ledger`与`canvas_budget`；接入后按02M按批上画布、回读、在预算内运行或由用户在画布上点生成、取回质检并记画布台账。画布CLI、平台skill及凭据不随本包安装，登录与授权由用户本人完成；各平台命令与限制写在项目层，不写进本Skill。
+
 ## 版本门
 
 Seedance请求按2.5编译：Tmax=30秒，默认20–30秒；素材上限见[02L](knowledge/02L_PLATFORM_PROFILES.md)，上限不是配额，采用最小充分素材。用户指定其他视频模型或其他Seedance版本时，使用实际已核实规格。
@@ -70,6 +72,7 @@ repair_scope=local：需要新证据，或改变CUT/BEAT、时间、对白分配
 | 剧本格式问题、编剧修改意见或与viral-screenwriter交接 | `knowledge/01A_SCREENWRITER_HANDOFF.md` |
 | 新工程、全局计划、资产盘点、分批交付 | `knowledge/02A_PROJECT_WORKFLOW.md` |
 | 选择飞书协作、连接/创建多维表、剧本联动或云端资产查重与增量同步 | `knowledge/02H_FEISHU_ASSET_WORKSPACE.md` |
+| 接入画布CLI（`canvas_mode`不是`none`）：上画布、回读、运行与预算、取回质检、画布台账 | `knowledge/02M_CANVAS_EXECUTION.md` |
 | 真实附件、素材控制、实体唯一主行 | `knowledge/02_REFERENCE_ROUTER_AND_LOCKS.md` |
 | 新增/修订角色、场景、道具、状态或反向机位资产（Higgsfield能力标准） | `knowledge/02F_HIGGSFIELD_ASSET_PREPRODUCTION.md` |
 | 生图能力缺失、配置生图接口或已确认无生图模式 | `knowledge/02G_IMAGE_CAPABILITY_FALLBACK.md` |

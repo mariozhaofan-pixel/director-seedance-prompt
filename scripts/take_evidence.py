@@ -28,14 +28,29 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
 
 
+def parse_rate(value: object) -> float | None:
+    """ffprobe rate string ("24000/1001", "0/0", "N/A") -> positive float, or None."""
+    num, _, den = str(value or "").partition("/")
+    try:
+        rate = float(num) / float(den or 1)
+    except (ValueError, ZeroDivisionError):
+        return None
+    return rate if rate > 0 else None
+
+
+def stream_fps(stream: dict) -> float:
+    """Average rate first: some generators tag a nominal 60 fps on ~24 fps files, and frame
+    indexes converted with the nominal rate put the tail clip seconds in the wrong place."""
+    return parse_rate(stream.get("avg_frame_rate")) or parse_rate(stream.get("r_frame_rate")) or 24.0
+
+
 def probe(video: Path) -> dict:
     result = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
-                  "-show_entries", "stream=nb_read_frames,r_frame_rate,width,height:format=duration",
+                  "-show_entries", "stream=nb_read_frames,avg_frame_rate,r_frame_rate,width,height:format=duration",
                   "-of", "json", str(video)])
     data = json.loads(result.stdout or "{}")
     stream = (data.get("streams") or [{}])[0]
-    num, _, den = str(stream.get("r_frame_rate", "24/1")).partition("/")
-    fps = float(num) / float(den or 1) if num else 24.0
+    fps = stream_fps(stream)
     return {
         "duration": float(data.get("format", {}).get("duration", 0) or 0),
         "frames": int(stream.get("nb_read_frames", 0) or 0),
