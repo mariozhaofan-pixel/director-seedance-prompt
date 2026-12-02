@@ -240,10 +240,10 @@ class V38RepairAndAssetTests(unittest.TestCase):
             self.assertIn(phrase, card)
 
 
-class V38FieldTestTests(unittest.TestCase):
+class V38LightAndExtensionTests(unittest.TestCase):
     def test_light_default_with_scene_image(self) -> None:
         camera = read("knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md")
-        for phrase in ("默认不再逐镜重复写光", "按场景图核对受光的是画面哪一侧", "只有三条样片"):
+        for phrase in ("各 CUT 正文不再逐镜重复写光", "按场景图核对受光的是画面哪一侧"):
             self.assertIn(phrase, camera)
         self.assertIn("光没有变化的镜头可以不加这一句", read("knowledge/04A_LIVE_ACTION_TEXTURE.md"))
 
@@ -254,6 +254,14 @@ class V38FieldTestTests(unittest.TestCase):
         continuation = read("knowledge/02C_CONTINUATION_REFERENCES.md")
         for phrase in ("**同一镜头无缝往下接**", "**衔接片段的时长按画面帧算**"):
             self.assertIn(phrase, continuation)
+
+    def test_rules_carry_no_test_narration(self) -> None:
+        for path in ("knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md", "knowledge/04A_LIVE_ACTION_TEXTURE.md",
+                     "knowledge/02L_PLATFORM_PROFILES.md", "knowledge/02C_CONTINUATION_REFERENCES.md"):
+            text = read(path)
+            for word in ("一次实测", "对照样片", "样本少", "不当定论"):
+                with self.subTest(path=path, word=word):
+                    self.assertNotIn(word, text)
 
     def test_fault_rows_and_preflight(self) -> None:
         repair = read("knowledge/08_MODEL_QC_REPAIR.md")

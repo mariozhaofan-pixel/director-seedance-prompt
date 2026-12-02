@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "director-seedance-prompt",
-  "edition": "2026-12-02-v38",
+  "edition": "2026-12-02-v39",
   "path_base": "package-root",
   "embedded_capabilities": [
     {
@@ -256,8 +256,8 @@
     },
     {
       "path": "knowledge/02C_CONTINUATION_REFERENCES.md",
-      "bytes": 12493,
-      "sha256": "e3becd4f0c49695e0c615aeb8c016583615c092f7902abe087dadbd81f69d58e"
+      "bytes": 12442,
+      "sha256": "bcc92d575ed0b26ae3e72eb8d24d2b14f89003d54e9bdabb91cfae69b3fde7b5"
     },
     {
       "path": "knowledge/02D_AUDIO_REFERENCES.md",
@@ -301,8 +301,8 @@
     },
     {
       "path": "knowledge/02L_PLATFORM_PROFILES.md",
-      "bytes": 3620,
-      "sha256": "fc4b0afc426f9c65a649012b69a822fb4c1ffcf81768d21ca3ebfb6483528966"
+      "bytes": 3485,
+      "sha256": "36f26afdbd183fe6c5c176795097c188f0397edb067f88d1ddf8fa45fc4177cc"
     },
     {
       "path": "knowledge/02M_CANVAS_EXECUTION.md",
@@ -321,13 +321,13 @@
     },
     {
       "path": "knowledge/04A_LIVE_ACTION_TEXTURE.md",
-      "bytes": 5835,
-      "sha256": "d2e4125f49220c586f1b2a5f3164274cc31f74f7717fdcf5f0568d0a48c42825"
+      "bytes": 5738,
+      "sha256": "60ba69e313258ca83e361457ba256c361429db27b8e7b1c72c865b885779289b"
     },
     {
       "path": "knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md",
-      "bytes": 52747,
-      "sha256": "7342473c1839560f19219033d3e98111af0c78edf34981328f436b5a49b1c22e"
+      "bytes": 52561,
+      "sha256": "4308f4c4b208dff410faa39f90162aa2644c9f604e384fc2be9809a9734033a2"
     },
     {
       "path": "knowledge/05A_COMBAT_EXCHANGE_VARIANTS.md",
@@ -457,12 +457,12 @@
     {
       "path": "maintenance/10_KNOWLEDGE_INDEX.md",
       "bytes": 5583,
-      "sha256": "815d8142a62872211ce02bbdd5dd4ee3c6956b9b54d735008857ee2d180c5011"
+      "sha256": "7adb69bbada8241126b03d582a63e7721bf24acd018d2ab6a7a1fda752034053"
     },
     {
       "path": "maintenance/CHANGELOG.md",
-      "bytes": 52679,
-      "sha256": "449db9b4c5b5d547e0ff3ef38ea55d453b6a9ecffc77eec05566f39ddda6fca3"
+      "bytes": 51157,
+      "sha256": "406d629afebe5c3317f80f5fbe1af0fc7f64bfa0084ccfa6afad671f363b6e19"
     },
     {
       "path": "maintenance/README.md",
@@ -661,8 +661,8 @@
     },
     {
       "path": "scripts/test_supplements_v38.py",
-      "bytes": 17371,
-      "sha256": "994167cf0bbb0425a0dbd994f17b084814b4a9ac449a2cb196c1a2d9f2d1e306"
+      "bytes": 17856,
+      "sha256": "88d159c6fd04c1aadb194c79a97f37930e06411ce8e9baf4c174f82557a5225b"
     },
     {
       "path": "scripts/test_validate_combat_prompt.py",
