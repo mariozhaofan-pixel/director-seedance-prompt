@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "director-seedance-prompt",
-  "edition": "2026-12-02-v39",
+  "edition": "2026-12-03-v40",
   "path_base": "package-root",
   "embedded_capabilities": [
     {
@@ -36,8 +36,8 @@
     },
     {
       "path": "INSTALL.md",
-      "bytes": 6275,
-      "sha256": "a9ca58081871555fca4954ba615fa8e6297ce59995753fe785fb6d56d4aa37e8"
+      "bytes": 6317,
+      "sha256": "5cbf6e490ea6060370b9fdcfa4e4945a01a4fa2c2fd043b81ca6875ab6897911"
     },
     {
       "path": "LICENSE",
@@ -171,8 +171,8 @@
     },
     {
       "path": "capabilities/reference-rule-extraction/RUNTIME.md",
-      "bytes": 4661,
-      "sha256": "6708469b78d4ba74dfebb7b7ebeb43512352e94d3c6009d404ebb8afa72d6c96"
+      "bytes": 4492,
+      "sha256": "80907b446b56f9af93928187f86927a1eb69c0566447762282d48e4792703032"
     },
     {
       "path": "capabilities/reference-rule-extraction/VIDEO_EVIDENCE_PROTOCOL.md",
@@ -251,8 +251,8 @@
     },
     {
       "path": "knowledge/02B_CHARACTER_BOARD.md",
-      "bytes": 4304,
-      "sha256": "a3d03a26535da2be29ff56226fb7e95d5382b4581eeca3aa7a72932180656afb"
+      "bytes": 4232,
+      "sha256": "a850518305f8beef81d5188ca02581d2145de958216057764f694c0835c2ab3c"
     },
     {
       "path": "knowledge/02C_CONTINUATION_REFERENCES.md",
@@ -326,8 +326,8 @@
     },
     {
       "path": "knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md",
-      "bytes": 52561,
-      "sha256": "4308f4c4b208dff410faa39f90162aa2644c9f604e384fc2be9809a9734033a2"
+      "bytes": 52489,
+      "sha256": "9fc54eb3ace8525719eea0184718c22d7ecc8dd7ad33cb2b386601bf56122b1e"
     },
     {
       "path": "knowledge/05A_COMBAT_EXCHANGE_VARIANTS.md",
@@ -411,8 +411,8 @@
     },
     {
       "path": "knowledge/08_MODEL_QC_REPAIR.md",
-      "bytes": 99472,
-      "sha256": "9ca0d4eca8ad95208c5f36db5e6bafef30692c2421cb5c291e79f35fe0207de0"
+      "bytes": 99235,
+      "sha256": "709fef7899e00d049ae8a10732e7fee514535740fe766da8dc74a93c8314d232"
     },
     {
       "path": "knowledge/README.md",
@@ -457,32 +457,32 @@
     {
       "path": "maintenance/10_KNOWLEDGE_INDEX.md",
       "bytes": 5583,
-      "sha256": "7adb69bbada8241126b03d582a63e7721bf24acd018d2ab6a7a1fda752034053"
+      "sha256": "40bdb818cdf75258ca367b51fb22f437c3c097831ee0720f0ba3b7053819b1db"
     },
     {
       "path": "maintenance/CHANGELOG.md",
-      "bytes": 51157,
-      "sha256": "406d629afebe5c3317f80f5fbe1af0fc7f64bfa0084ccfa6afad671f363b6e19"
+      "bytes": 51694,
+      "sha256": "1d6556b893d180ad9d90c7ae1970df6e7cb1e4c9457ee4dd3d27f58131ed46e7"
     },
     {
       "path": "maintenance/README.md",
-      "bytes": 3276,
-      "sha256": "d039b20e4186ee392263e335118e08869a56457a93b2d544eb01268f1f76ba8d"
+      "bytes": 3673,
+      "sha256": "8d0d45d6b3daffc93ce9688838ab43c6371404afde5879fea863d84b6c2ae107"
     },
     {
       "path": "maintenance/editions/local-overrides.json",
-      "bytes": 10102,
-      "sha256": "f392f7ed967c281fd7ced378ed903ed15d3e01f6d9989cbf649ac119b0b0c2cc"
+      "bytes": 10062,
+      "sha256": "5c13df4961849a164392936e110e273d924a5abe93f3deaed303a4d68c11a656"
     },
     {
       "path": "maintenance/editions/package-install.md.in",
-      "bytes": 1573,
-      "sha256": "9a1ebcfeca7f7be7c2bab3e75684d11fe91a78cb882dc03fcba1ef142e999130"
+      "bytes": 1402,
+      "sha256": "874a3352975d60365c736f6aba88232ece4d14bdeb9e52b3d8c20e165df62744"
     },
     {
       "path": "maintenance/editions/package-readme.md.in",
-      "bytes": 3156,
-      "sha256": "c1de5431d4f0266de3142a4d2c06e379b14775fb6c4fbba3f0b93fdcf726e057"
+      "bytes": 3159,
+      "sha256": "c457a9b453568f29ed2c1669939f028bcfa94993449459cac889015dbc4885ba"
     },
     {
       "path": "maintenance/refresh_manifest.py",
@@ -506,8 +506,8 @@
     },
     {
       "path": "scripts/build_editions.py",
-      "bytes": 20802,
-      "sha256": "b39be5edfe84b26d0d6a13f58f309717afe4a0613d934fc3c88da059e9c2dce0"
+      "bytes": 20959,
+      "sha256": "7ae7346032875cc0bb658b4ee129011876d413ce5cce85b0d959073c83d1c755"
     },
     {
       "path": "scripts/check_assets.py",
@@ -536,8 +536,8 @@
     },
     {
       "path": "scripts/test_build_editions.py",
-      "bytes": 16979,
-      "sha256": "26e6a018a7d01956be77b384363db0d87889b266286585dc587747cadc2ee88a"
+      "bytes": 17660,
+      "sha256": "3634baa52e22ac6ef9c25896e6623379ca3789d73a9e2ee54c9c7a22a53a8f6b"
     },
     {
       "path": "scripts/test_execution_layer.py",
@@ -556,8 +556,8 @@
     },
     {
       "path": "scripts/test_review_routing_contract.py",
-      "bytes": 8377,
-      "sha256": "72c63552c8512ce85f72ed62c9abc15594f478139b4c8d7a4f813d374a2c328c"
+      "bytes": 8517,
+      "sha256": "386f90b40806e4542e65d931cf22387d5cd8976873e64216eb72e8d87d8a1402"
     },
     {
       "path": "scripts/test_seal_review_packet.py",

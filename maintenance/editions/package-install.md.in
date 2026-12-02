@@ -13,10 +13,4 @@
 
 通用提示词检查需要 Python 3.10+，只使用标准库；角色板盖头脚本 `scripts/mask_front_head.py` 另需 Pillow，没有时按资产预制规则手动用背景色盖掉正面全身的头部；媒体取证需要实际可访问的视频、音轨和相应环境，具体见 [媒体运行说明](capabilities/reference-rule-extraction/RUNTIME.md)。安装包不带外部程序、模型或私密凭据。
 
-可在安装目录运行：
-
-```text
-python -B -m unittest discover -s scripts -p "test_*.py"
-```
-
-运行测试不等于实际生图、生成视频或取得用户验收。完整能力索引见 [README.md](README.md)，文件完整性见 `package-manifest.json`，版权与使用限制见 [LICENSE](LICENSE)。
+完整能力索引见 [README.md](README.md)，文件完整性见 `package-manifest.json`，版权与使用限制见 [LICENSE](LICENSE)。

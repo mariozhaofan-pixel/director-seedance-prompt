@@ -47,10 +47,9 @@ EDITION_DETAILS = {
         "本版无需设置远程资产工作区，首次使用直接进入当前任务。\n\n" + LOCAL_SIGNATURE,
     ),
 }
-SHARED_EXCLUDES = {
-    ".gitattributes", ".gitignore",
-    "scripts/build_editions.py", "scripts/test_build_editions.py",
-}
+SHARED_EXCLUDES = {".gitattributes", ".gitignore", "scripts/build_editions.py"}
+# Test scripts stay in the repository and run in CI; an install package carries only the tools.
+TEST_SCRIPT = re.compile(r"(?:^|/)test_[^/]+\.py$")
 FORBIDDEN_PARTS = {
     ".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".venv", "venv",
     "node_modules", "credentials", "secrets", "backups", "archives",
@@ -116,7 +115,8 @@ def permitted_source_path(name: str) -> None:
 
 
 def is_shared_excluded(name: str) -> bool:
-    return name in SHARED_EXCLUDES or name.startswith("maintenance/")
+    return (name in SHARED_EXCLUDES or name.startswith("maintenance/")
+            or TEST_SCRIPT.search(name) is not None)
 
 
 def read_source(source: Path) -> tuple[dict, dict[str, bytes]]:

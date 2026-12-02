@@ -43,7 +43,7 @@
 
 ## 校验
 
-在安装目录执行：
+在源码仓库根目录执行（安装包不带测试脚本）：
 
 ```text
 python -B -m unittest discover -s scripts -p "test_*.py"

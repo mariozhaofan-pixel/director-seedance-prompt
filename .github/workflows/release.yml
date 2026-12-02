@@ -48,13 +48,25 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: python -B scripts/build_editions.py --output-dir "$RUNNER_TEMP/dist" --version "$TAG"
 
+      # Test scripts are not shipped. Copy the repository tests next to the packaged tools and run them there.
       - name: Test built packages
         run: |
           cd "$RUNNER_TEMP/dist"
           for z in director-seedance-prompt-*-feishu.zip director-seedance-prompt-*-local.zip; do
             d="pkg-${z%.zip}"
             mkdir "$d" && unzip -q "$z" -d "$d"
-            (cd "$d/director-seedance-prompt" && python -B -m unittest discover -s scripts -p "test_*.py")
+            p="$d/director-seedance-prompt"
+            if [ -n "$(find "$p" -name "test_*.py" -print -quit)" ]; then
+              echo "test scripts found in $z" && exit 1
+            fi
+            for t in "$GITHUB_WORKSPACE"/scripts/test_*.py; do
+              tool="$(basename "$t")"
+              tool="${tool#test_}"
+              # Skip tests of tools this edition does not carry (the builder; the Feishu planner in the local edition).
+              if [ -f "$GITHUB_WORKSPACE/scripts/$tool" ] && [ ! -f "$p/scripts/$tool" ]; then continue; fi
+              cp "$t" "$p/scripts/"
+            done
+            (cd "$p" && python -B -m unittest discover -s scripts -p "test_*.py")
           done
           rm -rf pkg-*
 

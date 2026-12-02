@@ -7,8 +7,7 @@
     "references/FEISHU_BASE_LAYOUT.md",
     "references/FEISHU_SCREENPLAY_SYNC.md",
     "references/FEISHU_WORKSPACE_SETUP.md",
-    "scripts/plan_feishu_sync.py",
-    "scripts/test_plan_feishu_sync.py"
+    "scripts/plan_feishu_sync.py"
   ],
   "patches": [
     {

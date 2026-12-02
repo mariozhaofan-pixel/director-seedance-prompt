@@ -34,10 +34,7 @@ python scripts/prepare_video_evidence.py --help
 python scripts/extract_subtitles_ocr.py --help
 python scripts/transcribe_audio.py --help
 python scripts/validate_storyboard.py --help
-python -B -m unittest discover -s scripts -p "test_*.py"
 ```
-
-最后一条运行随包测试；缺 ffmpeg/ffprobe、numpy 或 Pillow 时，真实媒体用例自动跳过。
 
 输出与退出码：
 

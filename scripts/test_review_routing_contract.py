@@ -67,9 +67,11 @@ class RepositoryStructureTests(unittest.TestCase):
                         self.assertIn(target.parent.name, EXTERNAL_SKILLS)
 
     def test_only_the_root_is_a_skill_entrypoint(self) -> None:
-        # companion-skills/ holds separately packaged peers and never enters this Skill's archives.
+        # companion-skills/ holds separately packaged peers and never enters this Skill's archives;
+        # .claude/ holds session worktrees of the desktop app and is not part of the repository.
+        outside = {"companion-skills", ".claude"}
         entries = {path.relative_to(ROOT).as_posix() for path in ROOT.rglob("SKILL.md")
-                   if "companion-skills" not in path.relative_to(ROOT).parts}
+                   if not outside & set(path.relative_to(ROOT).parts)}
         self.assertEqual(entries, {"SKILL.md"})
 
     def test_english_style_files_are_discoverable_from_the_router(self) -> None:

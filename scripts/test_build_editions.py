@@ -131,6 +131,18 @@ class EditionBuildTests(unittest.TestCase):
             with zipfile.ZipFile(self.output / item["archive"]) as archive:
                 self.assertFalse(any("private-cookie" in name or "unreviewed" in name for name in archive.namelist()))
 
+    def test_test_scripts_never_enter_packages(self) -> None:
+        self.files["scripts/tool.py"] = b"print(1)\n"
+        self.files["scripts/test_tool.py"] = b"import tool\n"
+        self.files["capabilities/extra/scripts/test_helper.py"] = b"pass\n"
+        self.flush()
+        proof = builder.build(self.source, self.output, "test")
+        for item in proof["editions"]:
+            with zipfile.ZipFile(self.output / item["archive"]) as archive:
+                names = archive.namelist()
+                self.assertIn(f"{builder.PACKAGE}/scripts/tool.py", names)
+                self.assertFalse(any(name.rsplit("/", 1)[-1].startswith("test_") for name in names), names)
+
     def test_stale_source_hash_is_rejected_before_output(self) -> None:
         (self.source / "SKILL.md").write_bytes(self.files["SKILL.md"] + b"\nchanged")
         with self.assertRaisesRegex(builder.BuildError, "source hash/size"):
