@@ -34,7 +34,7 @@
 
 ## 校验与审核
 
-[scripts/validate_prompt.py](scripts/validate_prompt.py)提供一般候选公共校验，并以警告形式提示世界方位词、静止状态词、贴图式构图、画外音/旁白缺嘴唇闭合或声音来源、缺无字幕卫生句、@图片编号断档，以及POV句式、阵列词、敏感词、多人同镜代词、负面词与正文打架、眼睛颜色、主观镜头眼罩、空泛质量词、拍摄者与器材入画、200mm以上漏写极浅景深、车辆缺左右舵、车身左右缺画面投影和车头朝向与可见车身侧矛盾，以及可选的逐 CUT 口播容量粗估（`--speech-lang zh|ja`），`--project-lint`加载项目层规则；[check_assets.py](scripts/check_assets.py)按平台限制检查参考图宽高比，[take_evidence.py](scripts/take_evidence.py)对上一段成片出联系表、切点、尾段区间与结尾状态草稿；[validate_combat_prompt.py](scripts/validate_combat_prompt.py)保留武戏兼容入口。传入已解析version、duration、profile、timeline与timestamp-policy；支持JSON结果，明确checked和not_verified。
+[scripts/validate_prompt.py](scripts/validate_prompt.py)提供一般候选公共校验，并以警告形式提示世界方位词、静止状态词、贴图式构图、画外音/旁白缺嘴唇闭合或声音来源、缺无字幕卫生句、@图片编号断档，以及POV句式、阵列词、敏感词、多人同镜代词、负面词与正文打架、眼睛颜色、主观镜头眼罩、空泛质量词、拍摄者与器材入画、200mm以上漏写极浅景深、车辆缺左右舵、车身左右缺画面投影、车头朝向与可见车身侧矛盾、重抄台词原字、人物图编号与出场顺序不一致、同框不说话者缺嘴部状态、画面限制补丁过多、文学比喻和情绪写成眼睛特效，以及可选的逐 CUT 口播容量粗估（`--speech-lang zh|ja`），`--project-lint`加载项目层规则；[check_assets.py](scripts/check_assets.py)按平台限制检查参考图宽高比和 JPG 色度采样，加 `--output` 时提示超过输出分辨率的参考图，[take_evidence.py](scripts/take_evidence.py)对上一段成片出联系表、切点、尾段区间与结尾状态草稿；[validate_combat_prompt.py](scripts/validate_combat_prompt.py)保留武戏兼容入口。传入已解析version、duration、profile、timeline与timestamp-policy；支持JSON结果，明确checked和not_verified。
 
 无时码不声称验证了0–T覆盖；脚本不代替空间、表演、动作容量或素材证据判断。普通新稿一次快速预检，失败只复查受影响项；只有入口已触发冷审才使用密封包。
 

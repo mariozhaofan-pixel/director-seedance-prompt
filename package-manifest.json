@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "director-seedance-prompt",
-  "edition": "2026-11-30-v37",
+  "edition": "2026-12-02-v38",
   "path_base": "package-root",
   "embedded_capabilities": [
     {
@@ -46,8 +46,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12866,
-      "sha256": "3bb9c23868af8f938015272195a83d160ca4feb93d1732bbd216a85dafab09ee"
+      "bytes": 13114,
+      "sha256": "552a5218d573d700785e54d9eb0263b0d0ad1a8b4976c971a0c1049703e9955b"
     },
     {
       "path": "SKILL.md",
@@ -66,8 +66,8 @@
     },
     {
       "path": "capabilities/asset-preproduction/ASSET_PREPRODUCTION.md",
-      "bytes": 26516,
-      "sha256": "8f02fb5edf6fcd0b21298510594cb23c498053fa7cd090b657b16723a0addb4c"
+      "bytes": 27913,
+      "sha256": "d31b8e466933d8bddca2d57e04a5d6c2cb448bcee6b12da1d46b453cdea82d30"
     },
     {
       "path": "capabilities/asset-preproduction/references/HIGGSFIELD_ASSET_ROUTING.md",
@@ -226,8 +226,8 @@
     },
     {
       "path": "examples/seedance_25_standard.md",
-      "bytes": 5488,
-      "sha256": "27ec07d89825944c3310eb45823bfd02e8824249a2231efd8972f50dbf5b320e"
+      "bytes": 5509,
+      "sha256": "08aeb09ca47c43d450b4ae8b5d415ec8d3f1c69242a698ceb909ce64cd73b615"
     },
     {
       "path": "knowledge/00_CORE_CARD.md",
@@ -246,8 +246,8 @@
     },
     {
       "path": "knowledge/02A_PROJECT_WORKFLOW.md",
-      "bytes": 18709,
-      "sha256": "22d7ec7c4f3a853c1aebde935bc00ebaf4390072866f69ac51027bc842f898ea"
+      "bytes": 18916,
+      "sha256": "86bd86a712c1086d0cd35ebba1ef4438314a26ff09c76c991859bb42217d69dd"
     },
     {
       "path": "knowledge/02B_CHARACTER_BOARD.md",
@@ -256,8 +256,8 @@
     },
     {
       "path": "knowledge/02C_CONTINUATION_REFERENCES.md",
-      "bytes": 11589,
-      "sha256": "d4c6f07983b4fd5081912e09d168dd9ef9df1309b3810e67f8dff0e3f005157a"
+      "bytes": 12493,
+      "sha256": "e3becd4f0c49695e0c615aeb8c016583615c092f7902abe087dadbd81f69d58e"
     },
     {
       "path": "knowledge/02D_AUDIO_REFERENCES.md",
@@ -291,8 +291,8 @@
     },
     {
       "path": "knowledge/02J_SHOT_CARD.md",
-      "bytes": 4466,
-      "sha256": "999e016b0e145c653a9c5a15d03c4f82283075b4f96aef3ec966384a32ccdd1a"
+      "bytes": 4514,
+      "sha256": "44508f935deb052da654cfa9b4bd89e28c8d7c79de0a033cd297a578fc429708"
     },
     {
       "path": "knowledge/02K_PROJECT_SLOT.md",
@@ -301,33 +301,33 @@
     },
     {
       "path": "knowledge/02L_PLATFORM_PROFILES.md",
-      "bytes": 1020,
-      "sha256": "96b5700318bac533a2b66a8620b49e88bf460e47d874461642882cec2059eabe"
+      "bytes": 3620,
+      "sha256": "fc4b0afc426f9c65a649012b69a822fb4c1ffcf81768d21ca3ebfb6483528966"
     },
     {
       "path": "knowledge/02M_CANVAS_EXECUTION.md",
-      "bytes": 8940,
-      "sha256": "ca4ffb32742845a392b28aa37f00ef15f36cbb10a7ae2df7b008e701152d130b"
+      "bytes": 9277,
+      "sha256": "84b4df0f642e3a820f1ecda38029a33d14b8301f6b259640e813e9e9c9e50c42"
     },
     {
       "path": "knowledge/02_REFERENCE_ROUTER_AND_LOCKS.md",
-      "bytes": 18270,
-      "sha256": "343cc20c369a90ebfd19ac2a11e24a67c630ae8ea0dfeef1179c11a416c07f8d"
+      "bytes": 19544,
+      "sha256": "4d34143b3c0ff1c7964da67c492a30d4a9720dd3f599c2722b24918e5f208adc"
     },
     {
       "path": "knowledge/03_VISUAL_GRAMMAR_AND_SCENE_ROUTER.md",
-      "bytes": 33928,
-      "sha256": "ff1faf9468a05f3512e4d3860661eb96749229254bba7f015d33f8b4100e957e"
+      "bytes": 35078,
+      "sha256": "c0fff4de9268a6ace83df8b9efd362ebe6e7e9831f8ee3bd3ffd269f4e4fb896"
     },
     {
       "path": "knowledge/04A_LIVE_ACTION_TEXTURE.md",
-      "bytes": 5464,
-      "sha256": "13cba99dfd7c0214bbe3711710a405e0fc4064b75772e479c8b03576ad0bd497"
+      "bytes": 5835,
+      "sha256": "d2e4125f49220c586f1b2a5f3164274cc31f74f7717fdcf5f0568d0a48c42825"
     },
     {
       "path": "knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md",
-      "bytes": 51798,
-      "sha256": "9e1672814543f313fb54343914ef5cecece9f585f3ef7017174a523b10139c51"
+      "bytes": 52747,
+      "sha256": "7342473c1839560f19219033d3e98111af0c78edf34981328f436b5a49b1c22e"
     },
     {
       "path": "knowledge/05A_COMBAT_EXCHANGE_VARIANTS.md",
@@ -376,8 +376,8 @@
     },
     {
       "path": "knowledge/05_ACTION_PERFORMANCE_BODY_MECHANICS.md",
-      "bytes": 39006,
-      "sha256": "3ffeee9a18e8311129b1da3af9d9fbfcd33823ebb75fd3eea621ec425709859c"
+      "bytes": 40187,
+      "sha256": "459bacd56685627f83265033abd873b42202124116c5b0c962bbc3b86dd7d3e1"
     },
     {
       "path": "knowledge/06A_COMBAT_TIMING.md",
@@ -386,13 +386,13 @@
     },
     {
       "path": "knowledge/06B_TRANSITIONS_SOUND.md",
-      "bytes": 9454,
-      "sha256": "da48cbec916469fda421b5ef27f03ad7d127f4921b2df9adcb97943a6b997d94"
+      "bytes": 10484,
+      "sha256": "a1821f4b6c721cc28d0d4918231ceca77f9145dd14cfe7fa1b0a2211b6b7230d"
     },
     {
       "path": "knowledge/06_TIMELINE_EDITING_SOUND.md",
-      "bytes": 76156,
-      "sha256": "2257a8d89d1b63fa9d0cddc1ece318cc41fcf0aa8de612fb065c36750dae6d34"
+      "bytes": 77202,
+      "sha256": "206d9fd4e3cb81500e50cdcde2280d6246f74856e1e28aa9b46d1be63a5633c4"
     },
     {
       "path": "knowledge/07A_PAINTING_HOMAGE_ROUTER.md",
@@ -406,18 +406,18 @@
     },
     {
       "path": "knowledge/08_FAST_PREFLIGHT.md",
-      "bytes": 15465,
-      "sha256": "ce8fcc5c253052593263ab6ac7c42ba2b7efa2df3f89cff8948192e5c0dc439d"
+      "bytes": 16242,
+      "sha256": "99dd585217b48105b8a78d54bde6f57cefb669074902379a69b8a76eb8e25ddd"
     },
     {
       "path": "knowledge/08_MODEL_QC_REPAIR.md",
-      "bytes": 94247,
-      "sha256": "d67f5d2c20d6a1a1a03db16fe5682e23bd6432b53613c14e4a9581224452725f"
+      "bytes": 99472,
+      "sha256": "9ca0d4eca8ad95208c5f36db5e6bafef30692c2421cb5c291e79f35fe0207de0"
     },
     {
       "path": "knowledge/README.md",
-      "bytes": 7972,
-      "sha256": "c6d09980a452b249b9bd56dced13bb5db90295c8a92ef7ab15cbcc04e3dcf4c9"
+      "bytes": 8031,
+      "sha256": "e5d84d5de3024340a6c12ab96816e9447d90b73d1f1bcb878c0f1a38c76bacdd"
     },
     {
       "path": "knowledge/styles/STYLE_ROUTER.md",
@@ -456,13 +456,13 @@
     },
     {
       "path": "maintenance/10_KNOWLEDGE_INDEX.md",
-      "bytes": 5582,
-      "sha256": "cbaf3b08dfef86340847daaf5f567d9ee53cb87e92aba840d52de8b127bca505"
+      "bytes": 5583,
+      "sha256": "815d8142a62872211ce02bbdd5dd4ee3c6956b9b54d735008857ee2d180c5011"
     },
     {
       "path": "maintenance/CHANGELOG.md",
-      "bytes": 46795,
-      "sha256": "e4763d988cd1166febe3a91252c37b7bac09ebeafed7877d77ac4361e7319fe8"
+      "bytes": 52679,
+      "sha256": "449db9b4c5b5d547e0ff3ef38ea55d453b6a9ecffc77eec05566f39ddda6fca3"
     },
     {
       "path": "maintenance/README.md",
@@ -511,8 +511,8 @@
     },
     {
       "path": "scripts/check_assets.py",
-      "bytes": 5308,
-      "sha256": "0dc62046a19213e8ca3933fc7ab46e50e2b9977d645927633e7c85665b667c35"
+      "bytes": 8319,
+      "sha256": "db89a063f0059bc4ac3fed0d2be066d147c34be2b91cdc45acdc2116ace9d520"
     },
     {
       "path": "scripts/mask_front_head.py",
@@ -660,6 +660,11 @@
       "sha256": "abe77fe6e604c84015e8e3867d8655f560f4a7b87bbb13fda9a116e907d318f6"
     },
     {
+      "path": "scripts/test_supplements_v38.py",
+      "bytes": 17371,
+      "sha256": "994167cf0bbb0425a0dbd994f17b084814b4a9ac449a2cb196c1a2d9f2d1e306"
+    },
+    {
       "path": "scripts/test_validate_combat_prompt.py",
       "bytes": 27649,
       "sha256": "bf3459d4ba9ea96c9e49b5abc4d7a17441fc5a7bb5cc6933f1b044c348a242ea"
@@ -676,8 +681,8 @@
     },
     {
       "path": "scripts/validate_prompt.py",
-      "bytes": 55370,
-      "sha256": "fca085526ec0d63252449f0084b79d2fff2ec3dc7b7b2f5a152ed6c9bb430b3d"
+      "bytes": 63230,
+      "sha256": "3bf7b9548dab88edabcf42cb334a333200dd4d7ee8422e78be1e36928108ad2a"
     }
   ],
   "optional_runtime_integrations": [
