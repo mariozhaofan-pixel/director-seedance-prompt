@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "director-seedance-prompt",
-  "edition": "2026-12-03-v40",
+  "edition": "2026-12-03-v41",
   "path_base": "package-root",
   "embedded_capabilities": [
     {
@@ -51,8 +51,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 24371,
-      "sha256": "23036fb04f126588e3b9dce32f8c0a269ab6f66832645b50c1007968382738c6"
+      "bytes": 24443,
+      "sha256": "b10acfd66e4a13944fff67b8fd9e07a6ebff93c72cf344a3a749d5297e4f2d43"
     },
     {
       "path": "agents/openai.yaml",
@@ -66,8 +66,8 @@
     },
     {
       "path": "capabilities/asset-preproduction/ASSET_PREPRODUCTION.md",
-      "bytes": 27913,
-      "sha256": "d31b8e466933d8bddca2d57e04a5d6c2cb448bcee6b12da1d46b453cdea82d30"
+      "bytes": 28042,
+      "sha256": "ff5463468c443260dea01c6f238ebb4e26260dd4d02b41f63e9cd8506b2631f6"
     },
     {
       "path": "capabilities/asset-preproduction/references/HIGGSFIELD_ASSET_ROUTING.md",
@@ -91,8 +91,8 @@
     },
     {
       "path": "capabilities/cover-performance/references/director-output.md",
-      "bytes": 3245,
-      "sha256": "d80bd866cb54bd74771ad0e89c53d45f408f4b590edfd44f812c923a13548cc9"
+      "bytes": 3251,
+      "sha256": "69a5f0ec023845b481577150d7641465124e67b2ae50d446db26de912683825f"
     },
     {
       "path": "capabilities/cover-performance/references/lyric-verification.md",
@@ -166,8 +166,8 @@
     },
     {
       "path": "capabilities/reference-rule-extraction/REFERENCE_RULE_EXTRACTION.md",
-      "bytes": 5731,
-      "sha256": "c5e4299fc2a59532c150b9748e5496a3b6dfd2ff897b62b09a60709a86bb308b"
+      "bytes": 5791,
+      "sha256": "dc8de56d0a669f32e316bf1f541dba59d4187adcee509e8ba48685ab6bc1fcce"
     },
     {
       "path": "capabilities/reference-rule-extraction/RUNTIME.md",
@@ -231,8 +231,8 @@
     },
     {
       "path": "knowledge/00_CORE_CARD.md",
-      "bytes": 7697,
-      "sha256": "cf5eb62d68a88fff4033bb049a8dfdd1bb31e474435c31d4fba41b12a3fed326"
+      "bytes": 7869,
+      "sha256": "5dabcf3c3a81afc8e801e25f17cf2808c09a4dd03adeb710b3b2573515520ba1"
     },
     {
       "path": "knowledge/01A_SCREENWRITER_HANDOFF.md",
@@ -316,8 +316,8 @@
     },
     {
       "path": "knowledge/03_VISUAL_GRAMMAR_AND_SCENE_ROUTER.md",
-      "bytes": 35078,
-      "sha256": "c0fff4de9268a6ace83df8b9efd362ebe6e7e9831f8ee3bd3ffd269f4e4fb896"
+      "bytes": 35266,
+      "sha256": "3fcac5471054b23083dc4c6b8ba37c5edeed24a8a1478473bd7489428cca52c8"
     },
     {
       "path": "knowledge/04A_LIVE_ACTION_TEXTURE.md",
@@ -326,8 +326,8 @@
     },
     {
       "path": "knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md",
-      "bytes": 52489,
-      "sha256": "9fc54eb3ace8525719eea0184718c22d7ecc8dd7ad33cb2b386601bf56122b1e"
+      "bytes": 52605,
+      "sha256": "bafa70e2fd47aade46485ec94a2e737b42998164dd2c2705ccb728f845f8b93e"
     },
     {
       "path": "knowledge/05A_COMBAT_EXCHANGE_VARIANTS.md",
@@ -346,8 +346,8 @@
     },
     {
       "path": "knowledge/05D_ACTION_SCENE_PHYSICS.md",
-      "bytes": 16192,
-      "sha256": "a81fdf25c4e061e47446c3615910bcfc294134c44671cf4e01771e8f6559bc39"
+      "bytes": 16267,
+      "sha256": "61773a225977213c7705c769641decd22ac8954e00bd8c906cfc48cc69ae1bc8"
     },
     {
       "path": "knowledge/05E_EXPRESSION_CUES.md",
@@ -356,8 +356,8 @@
     },
     {
       "path": "knowledge/05F_MARTIAL_STYLES.md",
-      "bytes": 31970,
-      "sha256": "6cd20f2a067df5c9c543f259499a9ec89673d6c7be31a626c2e5736f24f42bde"
+      "bytes": 32157,
+      "sha256": "4fc8071781056281bed9115d919e82e4bc21bf366d2cb1fe346c3d307ae95dae"
     },
     {
       "path": "knowledge/05G_VEHICLE_CINEMA.md",
@@ -376,8 +376,8 @@
     },
     {
       "path": "knowledge/05_ACTION_PERFORMANCE_BODY_MECHANICS.md",
-      "bytes": 40187,
-      "sha256": "459bacd56685627f83265033abd873b42202124116c5b0c962bbc3b86dd7d3e1"
+      "bytes": 40510,
+      "sha256": "524fb4c851df8f68853b8729de02434b69ebc97de2892dd56234b0a1c5ca171e"
     },
     {
       "path": "knowledge/06A_COMBAT_TIMING.md",
@@ -391,8 +391,8 @@
     },
     {
       "path": "knowledge/06_TIMELINE_EDITING_SOUND.md",
-      "bytes": 77202,
-      "sha256": "206d9fd4e3cb81500e50cdcde2280d6246f74856e1e28aa9b46d1be63a5633c4"
+      "bytes": 77375,
+      "sha256": "db61685eefa44ac15034fc9926e7be8f27962d5cae3aed7dc073e074a2ef9e48"
     },
     {
       "path": "knowledge/07A_PAINTING_HOMAGE_ROUTER.md",
@@ -411,8 +411,8 @@
     },
     {
       "path": "knowledge/08_MODEL_QC_REPAIR.md",
-      "bytes": 99235,
-      "sha256": "709fef7899e00d049ae8a10732e7fee514535740fe766da8dc74a93c8314d232"
+      "bytes": 99275,
+      "sha256": "ff461b151ce90f78f77a8018e5d482a1f14831d305e242433111889ea2e0d716"
     },
     {
       "path": "knowledge/README.md",
@@ -421,8 +421,8 @@
     },
     {
       "path": "knowledge/styles/STYLE_ROUTER.md",
-      "bytes": 8558,
-      "sha256": "15bd732b9d774d5f3f49559a0a6230f1fa0015f7151dc69ea3bf5c41eb58a44f"
+      "bytes": 8839,
+      "sha256": "160d0c3a1d294db1d7a05fdbe07ad0245b8d0b8d93bc155a0b89ba28141a5e5d"
     },
     {
       "path": "knowledge/styles/bright-ensemble/bright-ensemble.md",
@@ -436,8 +436,8 @@
     },
     {
       "path": "knowledge/styles/commercial-reversal/commercial-reversal.md",
-      "bytes": 25751,
-      "sha256": "1ee167359597c57db51283ff50e12a334de34d0448f5365bd3d246f20f1475e5"
+      "bytes": 25802,
+      "sha256": "9d3389977fb13a09fdb6490e7a7ae03c6bed5aacf331324e8e6dbc41e57c6733"
     },
     {
       "path": "knowledge/styles/folk-fantasy-realism/folk-fantasy-realism.md",
@@ -446,8 +446,8 @@
     },
     {
       "path": "knowledge/styles/phone-vlog/phone-vlog.md",
-      "bytes": 12148,
-      "sha256": "de00099e4feb4225778a7dc1ae7fe68da31082b470d5a1a089f979da68ec7f81"
+      "bytes": 12263,
+      "sha256": "560e18cba0a386da979726a0c05b74f8bd895b631919308c987542d9dc350d6c"
     },
     {
       "path": "knowledge/styles/restrained-realism/restrained-realism.md",
@@ -457,12 +457,12 @@
     {
       "path": "maintenance/10_KNOWLEDGE_INDEX.md",
       "bytes": 5583,
-      "sha256": "40bdb818cdf75258ca367b51fb22f437c3c097831ee0720f0ba3b7053819b1db"
+      "sha256": "b07db6d20f56101c4156299bcadc95d662dab3482b61ec94bf33bc21d3c77eee"
     },
     {
       "path": "maintenance/CHANGELOG.md",
-      "bytes": 51694,
-      "sha256": "1d6556b893d180ad9d90c7ae1970df6e7cb1e4c9457ee4dd3d27f58131ed46e7"
+      "bytes": 54055,
+      "sha256": "6258e2824e72c42581c707b45721d3cdb9bfca645acc2b941bf7195f21a3033d"
     },
     {
       "path": "maintenance/README.md",
@@ -663,6 +663,11 @@
       "path": "scripts/test_supplements_v38.py",
       "bytes": 17856,
       "sha256": "88d159c6fd04c1aadb194c79a97f37930e06411ce8e9baf4c174f82557a5225b"
+    },
+    {
+      "path": "scripts/test_supplements_v41.py",
+      "bytes": 4577,
+      "sha256": "8bdbc9739b85c864dbeb2029d6ce7a799c5efa8e9737f91ff6511ec3d6de62c2"
     },
     {
       "path": "scripts/test_validate_combat_prompt.py",
