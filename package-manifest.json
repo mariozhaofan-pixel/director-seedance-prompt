@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "director-seedance-prompt",
-  "edition": "2026-12-03-v41",
+  "edition": "2026-12-11-v42",
   "path_base": "package-root",
   "embedded_capabilities": [
     {
@@ -51,8 +51,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 24443,
-      "sha256": "b10acfd66e4a13944fff67b8fd9e07a6ebff93c72cf344a3a749d5297e4f2d43"
+      "bytes": 24464,
+      "sha256": "27308ec0a7f6e0afe25aa28106abfb084f07af6bc3098f12bfbc5403fa59fd95"
     },
     {
       "path": "agents/openai.yaml",
@@ -311,8 +311,8 @@
     },
     {
       "path": "knowledge/02_REFERENCE_ROUTER_AND_LOCKS.md",
-      "bytes": 19544,
-      "sha256": "4d34143b3c0ff1c7964da67c492a30d4a9720dd3f599c2722b24918e5f208adc"
+      "bytes": 21000,
+      "sha256": "74678d424f00be5c8976d42155e74de74ebb0736d305dba785a490c2b47eca79"
     },
     {
       "path": "knowledge/03_VISUAL_GRAMMAR_AND_SCENE_ROUTER.md",
@@ -346,8 +346,8 @@
     },
     {
       "path": "knowledge/05D_ACTION_SCENE_PHYSICS.md",
-      "bytes": 16267,
-      "sha256": "61773a225977213c7705c769641decd22ac8954e00bd8c906cfc48cc69ae1bc8"
+      "bytes": 16756,
+      "sha256": "66073ec969092b26942be779458a3fcede229ae08b5535ffe4127b0334e44d93"
     },
     {
       "path": "knowledge/05E_EXPRESSION_CUES.md",
@@ -457,12 +457,12 @@
     {
       "path": "maintenance/10_KNOWLEDGE_INDEX.md",
       "bytes": 5583,
-      "sha256": "b07db6d20f56101c4156299bcadc95d662dab3482b61ec94bf33bc21d3c77eee"
+      "sha256": "a2d119a9c6f3e798e61a5149cba3c64d78289a6d2bd1123d8ab1e95b0c66b90a"
     },
     {
       "path": "maintenance/CHANGELOG.md",
-      "bytes": 54055,
-      "sha256": "6258e2824e72c42581c707b45721d3cdb9bfca645acc2b941bf7195f21a3033d"
+      "bytes": 55355,
+      "sha256": "e93cb32893d22f23673498c29a3e2975b99759d5b6ae6e11c7c7e171d8b3ef88"
     },
     {
       "path": "maintenance/README.md",
