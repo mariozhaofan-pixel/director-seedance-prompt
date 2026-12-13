@@ -1,11 +1,17 @@
 ---
 name: director-seedance-prompt
-description: Compile stories, scripts, references, storyboards, or accepted prompts into cinematic Seedance video prompts; direct performance, camera, light, sound, continuity, and bounded revisions. Use for 分镜、视频提示词、Seedance、提示词续写/修尾、对白与动作调度、剧情演唱与翻唱导演、表情管理与微表演、参考素材编译、静态资产预制、角色板及光影运镜规则反推；also adapt to an explicitly named video model.
+description: Direct and rehearse scenes, diagnose story and footage problems, and compile scripts, references or accepted prompts into cinematic Seedance video prompts. Use for 导演提案、分镜试戏、成片诊断、制片取舍、视频提示词、Seedance、提示词续写/修尾、对白与动作调度、剧情演唱与翻唱导演、表情管理与微表演、参考素材编译、静态资产预制、角色板及光影运镜规则反推。Also adapt to an explicitly named video model.
 ---
 
 # Director Seedance Prompt
 
-将素材静默编译为 Story → Director → Storyboard → Prompt。默认中文，必要技术短语保留英文；交付可直接复制的完整提示词和当前批工程文件。用户明确只要提示词时交付纯候选。
+默认中文。先做导演与制片判断，再将素材编译为 Story → Director → Storyboard → Prompt。交付可直接复制的完整提示词和当前批工程文件。用户明确只要提示词时交付纯候选。
+
+## 导演入口
+
+只聊拍法、试戏或判断值不值得拍，先读 [01A](knowledge/01A_SCREENWRITER_HANDOFF.md)「导演提案与试戏」，结合已有上下文在聊天中直接排戏。成片诊断另按02E和08取证。纯讨论跳过工作区、版本、风格和画布开工问答，不创建工程、不投拍。只要编剧意见或改稿仍按01A交接。
+
+新叙事项目先提拍法再分段，续作沿用已定方向。剧本、分镜或成片存在会影响理解、情绪或造成成批返工的实质风险，按01A先停受影响的制作，给出具体改法与取舍，待用户决定。已有光影规则、预算或校验通过都不能代替这个判断。能在授权内靠调度解决的小问题直接处理。
 
 ## 规则归属与覆盖
 
@@ -33,7 +39,7 @@ description: Compile stories, scripts, references, storyboards, or accepted prom
 
 ## 版本门
 
-Seedance请求按2.5编译：Tmax=30秒，默认20–30秒；素材上限见[02L](knowledge/02L_PLATFORM_PROFILES.md)，上限不是配额，采用最小充分素材。用户指定其他视频模型或其他Seedance版本时，使用实际已核实规格。
+Seedance 请求按 2.5 编译，默认20–30秒，Tmax=30秒。用户明示更长段落且目标支持时按要求调整，校验传 `--duration-limit`。其他模型或版本按已核实规格，素材上限见[02L](knowledge/02L_PLATFORM_PROFILES.md)，采用最小充分素材。
 
 光影运镜规则来源未定时在首轮确认，与尚未确定的工作模式合并；已明确的项目不再问：
 
@@ -69,7 +75,7 @@ repair_scope=local：需要新证据，或改变CUT/BEAT、时间、对白分配
 | --- | --- |
 | 常规编译的执行顺序与硬规则 | `knowledge/00_CORE_CARD.md` |
 | 新编共同执行原则 | `knowledge/01_CORE_EXECUTION_CONTRACT.md` |
-| 剧本格式问题、编剧修改意见或与viral-screenwriter交接 | `knowledge/01A_SCREENWRITER_HANDOFF.md` |
+| 导演提案与试戏、剧情门、剧本格式问题、编剧修改意见或与viral-screenwriter交接 | `knowledge/01A_SCREENWRITER_HANDOFF.md` |
 | 新工程、全局计划、资产盘点、分批交付 | `knowledge/02A_PROJECT_WORKFLOW.md` |
 | 选择飞书协作、连接/创建多维表、剧本联动或云端资产查重与增量同步 | `knowledge/02H_FEISHU_ASSET_WORKSPACE.md` |
 | 接入画布CLI（`canvas_mode`不是`none`）：上画布、回读、运行与预算、取回质检、画布台账 | `knowledge/02M_CANVAS_EXECUTION.md` |
@@ -112,14 +118,14 @@ repair_scope=local：需要新证据，或改变CUT/BEAT、时间、对白分配
 
 ## 新编与工程交付
 
-1. 解析规则和目标范围，定位项目既有索引、素材、角色/音色与用户光影规则，复用可用资产和同职能目录。
+1. 解析规则和目标范围，定位项目既有索引、素材、角色/音色与用户光影规则，复用可用资产和同职能目录。先按01A确定关键场的拍法与待决项，只推进已确定和不受影响的部分。
 2. 按01/06估算对白与串行动作容量，建立全部授权段落计划、事实/参考职责/必达OUT卡；普通话约5.5实际可听字/秒（非中文见06）仅作初估，停顿、特殊发声和音频实测另计。演唱区间按02I的音频时间轴，不使用对白字速或固定高潮/尾段配额。
 3. 按02A维护资产图、提示词、制作台账和00_总目录索引.md。场景优先文生，复用场景是否出图、出哪个方向由02A判定，用户指定的出图范围优先；场景图只控制固定空间，镜头保持自然动态。需生图时经02F调用Higgsfield资产能力，复用道具缺图仍按02A准备。缺生图能力时经02G建议配置宿主或用户可用的最高规格生图模型；用户确认无生图后交付所需资产提示词，视频继续文生。已有无生图/文字锁定/仅提示词要求直接沿用。
 4. 人物按02A独立判断：缺少资产的可辨配角优先按剧情生成角色板，可辨多人群演可合做半身资产；面部不可识别且无需个体身份的街道/背景群像优先文生。经02B调用内置Higgsfield统一标准，区分单人三视与多人不同身份；已有资产只复用到对应人物，生成后实际查看并登记状态。
 5. 按02J先写编译卡：取证结尾、定衔接、建拓扑并逐CUT投影可见人物、前中后景、朝向与道具状态；世界方位只留卡内。表演选择目标/策略/触发/反应/余态，CUT完成一个明确变化并带接力和可见OUT；容量按实际串行占用分配，保护结局预算。
 6. 默认只编译交付当前连续2段，余1交1；用户明确指定本次交付数量/范围时覆盖。全局计划总段数不等于当前批次大小，按02A区分两者。整集请求先全局规划，不自动写完全部。每段一次08_FAST；PASS后冻结，更新索引和台账、交付本批即结束。下一批等待用户继续；发送、沉默或“继续”不等于成片验收。
 
-实际成片续写以已接受真实OUT为准，计划续编沿草稿边界。剧情证据参考片走02E，风格对标视频走反推，片名对标走07。音频确实听取并核对后才下结论，转写只作辅助；理解资料默认不作生成附件。工具失败如实记录并继续不依赖它的工作；待补图与02G已确认文生分开登记，资产提示词不冒充真实图片。
+实际成片续写以已接受真实OUT为准，计划续编沿草稿边界。优先直看原视频，能力不足或需核实细节时按需抽帧。剧情证据参考片走02E，风格对标视频走反推，片名对标走07。音频确实听取并核对后才下结论，转写只作辅助；理解资料默认不作生成附件。工具失败如实记录并继续不依赖它的工作；待补图与02G已确认文生分开登记，资产提示词不冒充真实图片。
 
 ## 输出包络与模型载荷
 
@@ -155,7 +161,7 @@ CUT 1：[当前开场事实与camera投影→主体/camera各自路径与焦点�
 
 每句正文直接控制当前画面、声音、camera/时序/表演、实际生成参考维度或必要技术卫生。来源、授权、素材数量、分析资料、后期挂接、验收历史及未来事件留在候选外台账（对标行见07）。实体主行不重复，时间轴用短锁定名。演员行为正向描述；用户要求BGM、文字/UI或特殊造型时只覆盖冲突的卫生子项。
 
-首次新编需格式示范时读 `examples/seedance_25_standard.md`，后续复用，微修改不重读。工程模式仅在候选外简短链接当前批与索引；提示词-only在最后画面限制结束。分析、来源或验证记录仅在用户要求或宿主必须时在候选外提供。
+首次新编需格式示范时读 `examples/seedance_25_standard.md`，后续复用，微修改不重读。01A的试戏和待决建议留在制作前的对话。工程模式仅在候选外简短链接当前批与索引；提示词-only在最后画面限制结束。分析、来源或验证记录仅在用户要求或宿主必须时在候选外提供。
 
 ## 检查与冷审路由
 

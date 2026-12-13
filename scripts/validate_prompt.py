@@ -65,6 +65,7 @@ LINE_BREAK_RE = re.compile(r"\r\n|\n|\r")
 AUDIT_SEPARATOR_RE = re.compile(r"(?:(?:\r\n)|\n|\r){2}")
 
 VERSIONS = ("2.5",)
+DEFAULT_DURATION_LIMIT = Decimal("30")
 PROFILES = ("general", "combat")
 TIMELINES = ("auto", "timed", "untimed")
 MODES = ("auto", "cut", "onetake")
@@ -728,6 +729,10 @@ def add_policy_arguments(parser: argparse.ArgumentParser, *, default_profile: st
         required=True,
         help="expected exact seconds; decimal durations are supported",
     )
+    parser.add_argument(
+        "--duration-limit", type=positive_decimal, default=DEFAULT_DURATION_LIMIT,
+        help="target segment cap in seconds (default: 30); raise only for an explicit request supported by the target",
+    )
     parser.add_argument("--version", choices=VERSIONS, default="2.5")
     parser.add_argument("--profile", choices=PROFILES, default=default_profile)
     parser.add_argument(
@@ -1110,16 +1115,17 @@ def validate_prompt(
     timestamp_policy: str = "integer-preferred", fps: Decimal = Decimal("24"),
     max_chars: int = 10000, reference_handle_policy: str = "any-section",
     project_lint: list[dict] | None = None, speech_lang: str | None = None,
+    duration_limit: Decimal = DEFAULT_DURATION_LIMIT,
 ) -> dict[str, object]:
     """Validate one candidate without I/O. The caller supplies resolved policies.
 
     Untimed text cannot prove internal 0..T coverage; this remains explicitly
     unverified even when all visible mechanical checks pass.
     """
-    if not duration.is_finite() or duration <= 0:
-        # Every later check compares against the duration; NaN would raise there (the CLI rejects it earlier).
-        return {"verdict": "FAIL", "errors": ["duration must be finite and positive"], "warnings": [],
-                "checked": [], "not_verified": ["all_checks"]}
+    for name, value in (("duration", duration), ("duration_limit", duration_limit)):
+        if not value.is_finite() or value <= 0:
+            return {"verdict": "FAIL", "errors": [f"{name} must be finite and positive"], "warnings": [],
+                    "checked": [], "not_verified": ["all_checks"]}
     text = raw_text.strip()
     errors: list[str] = []
     warnings: list[str] = []
@@ -1129,7 +1135,6 @@ def validate_prompt(
     resolved_timeline = timeline
     if timeline == "auto":
         resolved_timeline = "timed" if version == "2.5" and profile == "combat" else "untimed"
-    duration_limit = Decimal("30")
     if duration > duration_limit:
         errors.append(
             f"duration {format_decimal(duration)} exceeds Seedance "
@@ -1254,6 +1259,7 @@ def validate_paths(
         )
         result = validate_prompt(
             raw_text, duration=options.duration, version=options.version, profile=options.profile,
+            duration_limit=options.duration_limit,
             timeline=options.timeline, mode=options.mode, timestamp_policy=options.timestamp_policy,
             fps=options.fps, max_chars=options.max_chars,
             reference_handle_policy=options.reference_handle_policy,

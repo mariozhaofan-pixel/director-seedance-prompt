@@ -182,6 +182,38 @@ class SealTestCase(unittest.TestCase):
 
 
 class SealReviewPacketTests(SealTestCase):
+    def test_long_segment_requires_and_records_explicit_limit(self):
+        candidate = self.write_candidate("long.md", make_prompt().replace("4秒", "40秒"))
+        packet = self.root / "packet.md"
+        args = self.seal_args(candidate, packet)
+        args[args.index("--duration") + 1] = "40"
+        rejected = self.run_tool(*args)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("limit of 30 seconds", rejected.stderr)
+        self.assertFalse(packet.exists())
+        result = self.run_tool(*args, "--duration-limit", "45.5")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("VALIDATOR_DURATION_LIMIT=45.5", packet.read_text(encoding="utf-8").splitlines())
+
+    def test_start_checks_nondefault_duration_policy(self):
+        candidate = self.write_candidate("candidate.md", make_prompt())
+        packet = self.root / "packet.md"
+        result = self.seal(candidate, packet, extra=("--duration-limit", "31"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        original = packet.read_bytes()
+        limit = b"VALIDATOR_DURATION_LIMIT=31"
+        checksum = next(line for line in original.splitlines() if line.startswith(b"DURATION_POLICY_SHA256="))
+        for old, new in ((limit, b"VALIDATOR_DURATION_LIMIT=41"), (limit, b"VALIDATOR_DURATION_LIMIT=3"),
+                         (limit, b""), (checksum, b""), (b"VALIDATOR_DURATION=4", b"VALIDATOR_DURATION=5")):
+            with self.subTest(old=old, new=new):
+                packet.write_bytes(original.replace(old, new))
+                result = self.start(packet, "reviewer-1")
+                self.assertNotEqual(result.returncode, 0, result.stderr)
+                self.assertFalse(self.state.exists())
+        packet.write_bytes(original)
+        result = self.start(packet, "reviewer-1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_general_untimed_profile_is_forwarded_without_combat_requirements(self) -> None:
         candidate_text = make_prompt().replace(
             "CUT 1（0-2秒）角色甲说：我们立刻撤离。钥匙已交给角色乙。\n"
@@ -198,6 +230,8 @@ class SealReviewPacketTests(SealTestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         packet_text = packet.read_text(encoding="utf-8")
         self.assertIn("VALIDATOR_PROFILE=general", packet_text)
+        self.assertNotIn("VALIDATOR_DURATION_LIMIT=", packet_text)
+        self.assertNotIn("DURATION_POLICY_SHA256=", packet_text)
         self.assertIn("VALIDATOR_TIMELINE=untimed", packet_text)
         self.assertIn(candidate_text, packet_text)
 

@@ -84,6 +84,20 @@ class SharedValidatorTests(unittest.TestCase):
                 result = self.check(make_prompt(title, "CUT 1\n自然地走到窗边。"), duration)
                 self.assertEqual(result["verdict"], "PASS" if valid else "FAIL", result)
 
+    def test_duration_limit_bounds_title_range_and_actual_duration(self):
+        candidate = make_prompt("31–45.5", "CUT 1\n人物走到窗边。")
+        self.assert_pass(self.check(candidate, "40", duration_limit=Decimal("45.5")))
+        self.assert_fail(self.check(candidate, "40", duration_limit=Decimal("45")), "title duration 45.5 exceeds")
+        self.assert_fail(self.check(self.timed_prompt(), duration_limit=Decimal("14")), "duration 15 exceeds")
+
+    def test_invalid_duration_limit_rejected_by_api_and_parser(self):
+        for value in ("NaN", "Infinity", "0", "-1"):
+            with self.subTest(value=value):
+                self.assert_fail(self.check(self.timed_prompt(), duration_limit=Decimal(value)),
+                                 "duration_limit must be finite and positive")
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    parse_args(["--duration", "15", "--duration-limit", value])
+
     def test_timed_general_requires_exact_title(self):
         candidate = self.timed_prompt().replace("自动化回归｜15秒", "自动化回归｜14-15秒")
         self.assert_fail(self.check(candidate, timeline="timed"), "exact title duration")
@@ -274,6 +288,17 @@ class SharedValidatorCliTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(tool), "--duration", "15", *args],
                               input=candidate, capture_output=True, text=True,
                               encoding="utf-8", env=env, check=False)
+
+    def test_duration_alone_never_raises_default_limit(self):
+        for tool, timeline in ((GENERAL, "CUT 1\n缓慢转身。"),
+                               (COMBAT, "CUT 1（0-15秒）进入。\nCUT 2（15-31秒）恢复。")):
+            with self.subTest(tool=tool):
+                candidate = make_prompt("31", timeline)
+                result = self.run_cli(tool, candidate, "--duration", "31")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("limit of 30 seconds", result.stderr)
+                result = self.run_cli(tool, candidate, "--duration", "31", "--duration-limit", "31")
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_json_reports_unverified_untimed_coverage(self):
         result = self.run_cli(GENERAL, make_prompt("15", "CUT 1\n缓慢转身。"), "--json")
