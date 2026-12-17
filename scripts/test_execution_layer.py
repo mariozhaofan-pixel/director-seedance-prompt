@@ -72,7 +72,7 @@ class AdvisoryLintTests(unittest.TestCase):
         self.assertEqual(warnings_for(read("examples/seedance_25_standard.md")), [])
 
     def test_world_direction_words_are_flagged(self) -> None:
-        text = example_with("camera仍在两人连线的壁灯一侧", "camera在玄关南边朝北看")
+        text = example_with("机位换到林岚身后，仍靠木柜那面墙", "camera在玄关南边朝北看")
         found = warnings_for(text)
         self.assertTrue(any(w.startswith("lint M1") for w in found), found)
 
@@ -93,7 +93,7 @@ class AdvisoryLintTests(unittest.TestCase):
             self.assertIn(code, found)
 
     def test_lint_never_changes_verdict(self) -> None:
-        text = example_with("camera仍在两人连线的壁灯一侧", "camera在玄关南边朝北看")
+        text = example_with("机位换到林岚身后，仍靠木柜那面墙", "camera在玄关南边朝北看")
         report = validate_prompt(text, version="2.5", profile="general", timeline="timed", duration=Decimal("24"))
         self.assertEqual(report["verdict"], "PASS", report["errors"])
         self.assertIn("advisory_lint", report["checked"])

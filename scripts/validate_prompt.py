@@ -224,6 +224,9 @@ def lint_warnings(text: str, sections: dict[str, str], project_rules: list[dict]
     warnings.extend(restriction_load_warnings(restrictions))
     warnings.extend(simile_warnings(lock, timeline))
     warnings.extend(eye_effect_warnings("\n".join((lock, timeline))))
+    warnings.extend(planning_term_warnings(timeline))
+    warnings.extend(undeclared_reference_warnings(lock, timeline))
+    warnings.extend(step_list_warnings(timeline))
     for rule in project_rules or []:
         scope_text = timeline if rule.get("scope", "timeline") == "timeline" else text
         if re.search(rule["pattern"], scope_text):
@@ -685,6 +688,51 @@ def eye_effect_warnings(text: str) -> list[str]:
         return []
     return ["lint M43 emotion written as an eye effect (eyes may glow; describe the expression plainly and add "
             "眼睛不发光, or say what is reflected): " + "、".join(sorted(set(hits))[:6])]
+
+
+# 01B: these words belong to the shot card; the prompt says what is seen and heard.
+PLANNING_TERM_RE = re.compile(
+    r"(?<![A-Za-z])(?:IN|PATH|OUT)(?![A-Za-z])|视锥|行动轴|接力载体|切镜读取|投影滑移|屏幕投影|主关系轴|"
+    r"本镜明确变化|完成一次明确变化|交给下一\s*(?:镜|CUT)"
+)
+
+
+def planning_term_warnings(timeline: str) -> list[str]:
+    """M44: shot-card vocabulary in the timeline takes the place of visible picture and sound."""
+    hits = sorted({m.group(0) for m in PLANNING_TERM_RE.finditer(ANY_QUOTE_RE.sub("", timeline))})
+    if not hits:
+        return []
+    return ["lint M44 planning terms in the timeline (write what is seen or heard instead, see 01B): "
+            + "、".join(hits[:8])]
+
+
+ANY_HANDLE_RE = re.compile(r"@(图片|视频|音频)\s*(\d+)")
+
+
+def undeclared_reference_warnings(lock: str, timeline: str) -> list[str]:
+    """M45: a handle used in the timeline needs its own line in the lock section saying what it controls."""
+    declared = {m.groups() for m in ANY_HANDLE_RE.finditer(lock)}
+    missing = sorted({m.groups() for m in ANY_HANDLE_RE.finditer(timeline)} - declared)
+    if not missing:
+        return []
+    return ["lint M45 references used in the timeline but not declared in the lock section: "
+            + "、".join(f"@{kind}{number}" for kind, number in missing)]
+
+
+STEP_WORD_RE = re.compile(r"然后|随后|紧接着|随即|接下来|之后再|先是|(?<=[，；。])(?:再|接着)(?=[把用从将向往伸拉推转抬放拿走])")
+INNER_SECOND_RE = re.compile(r"第\s*\d+(?:\.\d+)?\s*秒")
+
+
+def step_list_warnings(timeline: str) -> list[str]:
+    """M46: 先/再/然后 chains and several second marks inside a shot make the model act the items out one by one."""
+    flagged = []
+    for number, block in cut_blocks(ANY_QUOTE_RE.sub("", timeline)):
+        if len(STEP_WORD_RE.findall(block)) >= 3 or len(INNER_SECOND_RE.findall(block)) >= 2:
+            flagged.append(number)
+    if not flagged:
+        return []
+    return ["lint M46 a shot reads as a list of steps (write what happens together as one moment and keep order only "
+            "for cause and effect, see 01B; ignore when exact sync was requested): CUT " + "、".join(flagged)]
 
 
 def load_project_lint(path: str) -> list[dict]:

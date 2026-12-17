@@ -85,8 +85,8 @@ class V17DocumentTests(unittest.TestCase):
 
 class V17LintTests(unittest.TestCase):
     def test_crew_in_timeline_warns(self) -> None:
-        text = example_with("camera沿壁灯那侧墙边缓慢前移约二十厘米",
-                            "摄影师扛着稳定器沿壁灯那侧墙边缓慢前移约二十厘米")
+        text = example_with("画面随着那半步轻轻往前送",
+                            "摄影师扛着稳定器跟着那半步往前送")
         found = [w for w in warnings_for(text) if w.startswith("lint M32")]
         self.assertEqual(len(found), 1)
         self.assertIn("摄影师", found[0])

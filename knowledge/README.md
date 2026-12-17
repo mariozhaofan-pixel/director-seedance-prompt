@@ -2,9 +2,10 @@
 
 本目录只索引，不另定义路由或优先级；运行决策由根SKILL入口维护。按其触发条件读取下列模块。
 
-- [00_CORE_CARD](00_CORE_CARD.md)：常规编译必读的执行卡：重载与优先级、每段九步、十四条硬规则、世界坐标到画面投影的翻译
+- [00_CORE_CARD](00_CORE_CARD.md)：常规编译必读的执行卡：重载与优先级、每段九步、十五条硬规则、世界坐标到画面投影的翻译
 - [01_CORE_EXECUTION_CONTRACT](01_CORE_EXECUTION_CONTRACT.md)：执行合同：输入画像与修改范围、五栏与 2.5 五行合同、导演扩展边界、切镜与续写总则
 - [01A_SCREENWRITER_HANDOFF](01A_SCREENWRITER_HANDOFF.md)：与viral-screenwriter协作的格式整理、修改意见与授权修稿接口
+- [01B_PICTURE_WRITING](01B_PICTURE_WRITING.md)：成稿写法：正文只写画面、整部作品一段画面底子、构图默认、逐镜写法、切在动作中间、镜头数、要害前置
 - [02_REFERENCE_ROUTER_AND_LOCKS](02_REFERENCE_ROUTER_AND_LOCKS.md)：参考素材路由：每个素材的用途与控制维度、实体主描述行、锁定名
 - [02A_PROJECT_WORKFLOW](02A_PROJECT_WORKFLOW.md)：工程流程：目录与索引、资产盘点、场景出图判断、每批两段交付
 - [02B_CHARACTER_BOARD](02B_CHARACTER_BOARD.md)：单人角色板、多人半身资产的交接、成员登记与视频绑定

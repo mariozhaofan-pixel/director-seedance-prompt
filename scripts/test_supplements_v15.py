@@ -17,7 +17,7 @@ class V15DocumentTests(unittest.TestCase):
         self.assertIn("运镜方向词保留，再补一句读不反的证据", read("knowledge/00_CORE_CARD.md"))
 
     def test_audit_fixes(self) -> None:
-        self.assertIn("十四条硬规则", read("knowledge/00_CORE_CARD.md"))
+        self.assertIn("十五条硬规则", read("knowledge/00_CORE_CARD.md"))
         self.assertIn("匿名类型群像（补充）", read("knowledge/02A_PROJECT_WORKFLOW.md"))
         self.assertIn("`状态事件链.md`", read("knowledge/02K_PROJECT_SLOT.md"))
         self.assertIn("按场景图里实际看到的写", read("knowledge/04_CAMERA_LIGHT_COLOR_STYLE.md"))
