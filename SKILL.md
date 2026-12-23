@@ -3,6 +3,23 @@ name: director-seedance-prompt
 description: Direct and rehearse scenes, diagnose story and footage problems, and compile scripts, references or accepted prompts into cinematic Seedance video prompts. Use for 导演提案、分镜试戏、成片诊断、制片取舍、视频提示词、Seedance、提示词续写/修尾、对白与动作调度、剧情演唱与翻唱导演、表情管理与微表演、参考素材编译、静态资产预制、角色板及光影运镜规则反推。Also adapt to an explicitly named video model.
 ---
 
+## 公开仓库登记与启动更新
+
+本 Skill 的公开来源固定为 `https://github.com/mariozhaofan-pixel/director-seedance-prompt`，由 `skills` CLI 管理。首次在一台新宿主使用，或全局锁文件中尚无此条目时，执行
+
+```powershell
+npx --yes skills@latest add https://github.com/mariozhaofan-pixel/director-seedance-prompt --skill director-seedance-prompt -g -y
+```
+
+此后每次启动本 Skill 前先执行
+
+```powershell
+npx --yes skills@latest update director-seedance-prompt -g -y
+```
+
+不传入宿主参数，也不手工指定 Codex、Antigravity 或 Claude，由 `skills` CLI 自动识别可用宿主和全局目录。`add` 只做首次登记，不要在每次启动重复执行。网络不可用时保留本地已安装版本继续工作，恢复网络后补跑 `update`。
+
+
 # Director Seedance Prompt
 
 默认中文。先做导演与制片判断，再将素材编译为 Story → Director → Storyboard → Prompt。交付可直接复制的完整提示词和当前批工程文件。用户明确只要提示词时交付纯候选。

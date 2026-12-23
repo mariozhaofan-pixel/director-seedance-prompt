@@ -3,6 +3,23 @@ name: director-retro
 description: 导演复盘助手：配合 director-seedance-prompt 使用。用户退回一段、要求重做、说“复盘一下”“这集收尾”“项目结束”时，记录事故卡、按根因层整理，把验证过的经验提升进项目层（项目规则、lint补充）；只读写用户项目目录，不修改任何 Skill。
 ---
 
+## 公开仓库登记与启动更新
+
+本 Skill 的公开来源固定为 `https://github.com/mariozhaofan-pixel/director-seedance-prompt`，由 `skills` CLI 管理。首次在一台新宿主使用，或全局锁文件中尚无此条目时，执行
+
+```powershell
+npx --yes skills@latest add https://github.com/mariozhaofan-pixel/director-seedance-prompt --skill director-retro -g -y
+```
+
+此后每次启动本 Skill 前先执行
+
+```powershell
+npx --yes skills@latest update director-retro -g -y
+```
+
+不传入宿主参数，也不手工指定 Codex、Antigravity 或 Claude，由 `skills` CLI 自动识别可用宿主和全局目录。`add` 只做首次登记，不要在每次启动重复执行。网络不可用时保留本地已安装版本继续工作，恢复网络后补跑 `update`。
+
+
 # Director Retro
 
 把制作中的返修变成项目层里的经验，让下一段、下一集少踩同样的坑。项目层的格式由导演 Skill 的 `knowledge/02K_PROJECT_SLOT.md` 定义；本 Skill 只负责记录、整理和提升，不改导演 Skill 的任何文件，不生成补丁，不向其他用户发送内容。
